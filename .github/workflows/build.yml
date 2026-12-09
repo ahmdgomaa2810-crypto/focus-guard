@@ -22,10 +22,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Accept Android SDK Licenses
+        run: |
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          fi
+
       - name: Build APK
         run: |
           if [ -f "FocusGuard/settings.gradle" ]; then cd FocusGuard; fi
-          gradle assembleDebug --no-daemon --stacktrace
+          ls -la
+          gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/*.apk "$GITHUB_WORKSPACE/FocusGuard.apk"
 
       - name: Upload APK
